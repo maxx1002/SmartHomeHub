@@ -274,6 +274,8 @@ struct SimulationPage {
               .border({ width: 1, color: AppTheme.RED + '55' })
               .onClick(() => {
                 SimulatorService.instance.heatWave(this.repo);
+                this.dirty = false;
+                this.pullSensor();
                 promptAction.showToast({ message: '已模拟 31.5℃ 高温', duration: 1500 });
               })
             Text('空气变差')
@@ -286,6 +288,8 @@ struct SimulationPage {
               .border({ width: 1, color: AppTheme.PURPLE + '55' })
               .onClick(() => {
                 SimulatorService.instance.dustStorm(this.repo);
+                this.dirty = false;
+                this.pullSensor();
                 promptAction.showToast({ message: '已模拟 PM2.5 = 96', duration: 1500 });
               })
           }

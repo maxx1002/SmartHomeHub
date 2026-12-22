@@ -140,7 +140,7 @@ struct ScenesPage {
     Column() {
       AppHeader({
         title: '场景管理',
-        subtitle: '共 ' + this.scenes.length.toString() + ' 个场景 · 点击卡片即可执行',
+        subtitle: '共 ' + this.scenes.length.toString() + ' 个场景 · 点「执行」即可运行',
         showBack: true,
         badge: this.repo.activeSceneName,
         onBack: () => {
@@ -212,7 +212,7 @@ struct ScenesPage {
                   this.showCreate = true;
                 })
               Blank()
-              Text('长按场景卡片可快速执行')
+              Text('点「编排」可增删场景动作')
                 .fontSize(10)
                 .fontColor(AppTheme.TEXT_MUTE)
             }
