@@ -13,6 +13,8 @@
 | 指导教师 | 王旗 |
 | bundleName | com.sqxy.homehub |
 | 版本 | 1.0.0（versionCode 1000000） |
+| GitHub 仓库 | https://github.com/maxx1002/SmartHomeHub |
+| 提交账号 | maxx1002 |
 
 ---
 
