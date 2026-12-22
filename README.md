@@ -163,10 +163,22 @@ SmartHomeHub/
 │     └─ module.json5
 ├─ docs/
 │  ├─ 需求说明书.md                        # 软件需求说明书
-│  └─ screenshots/                         # 界面效果图
+│  ├─ 测试用例与结果.md                    # 规则引擎 22 条用例与执行结果
+│  └─ screenshots/                         # 界面效果图 + 系统架构图
+├─ test/                                   # 规则引擎单元验证脚本与用例（可一键复现）
 ├─ build-profile.json5 · oh-package.json5 · hvigorfile.ts
 └─ README.md
 ```
+
+### 5.1 规则引擎单元验证
+
+规则判定与状态修改解耦，因此可以脱离 UI 独立验证：
+
+```powershell
+.\test\run-tests.ps1     # 输出 TOTAL=22 PASSED=22 FAILED=0
+```
+
+脚本会把 `RuleEngine.ets` 等真实源码复制到临时目录编译为 JS 后执行用例，详见 `docs/测试用例与结果.md`。
 
 ---
 
@@ -233,7 +245,7 @@ $env:PATH = "$env:NODE_HOME;" + $env:PATH
 
 ## 九、运行录屏
 
-- 录屏文件：`docs/recording/demo.mp4`（约 2 分钟，按下方脚本录制）
+- 录屏文件：`docs/recording/demo.mp4`（待录制；按下方脚本在真机/模拟器上拍完后放入该路径）
 - 录制方式：真机 / 模拟器安装 HAP 后，用系统录屏（控制中心"屏幕录制"）一次性录完以下流程，导出 MP4 放入上述路径。
 
 | 步骤 | 操作 | 预期现象 |
