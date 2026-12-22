@@ -83,19 +83,28 @@
 
 ---
 
-## 三、界面预览
+## 三、界面与运行截图
 
-> 以下为按 ArkUI 实际布局参数（尺寸、色板、圆角、间距均取自 `AppTheme.ets`）渲染的界面效果图，用于说明页面结构与视觉风格。
+> 以下截图均为在 **DevEco Studio 本地模拟器（Huawei_Phone，HarmonyOS 5.0.5(17)，x86_64，1260×2720）** 上安装 `entry-default-unsigned.hap` 后实际运行截取，非设计稿。
+> 安装与启动命令见「七、运行方式 · 方式三」，完整操作过程见 `docs/recording/demo.mp4`。
 
-| 页面 | 预览 |
+| 页面 | 模拟器实拍 |
 | --- | --- |
 | 总控台首页 | ![](docs/screenshots/01-总控台首页.png) |
 | 设备详情 | ![](docs/screenshots/02-设备详情页.png) |
+| 场景管理 | ![](docs/screenshots/08-场景管理.png) |
 | 规则引擎 | ![](docs/screenshots/03-规则引擎.png) |
 | 规则编辑 | ![](docs/screenshots/04-规则编辑.png) |
 | 环境仿真 | ![](docs/screenshots/05-环境仿真.png) |
 | 事件日志 | ![](docs/screenshots/06-事件日志.png) |
 | 数据统计 | ![](docs/screenshots/07-数据统计.png) |
+| 设置 | ![](docs/screenshots/09-设置页.png) |
+
+持久化验证：执行「观影模式」（主灯 8%、窗帘关闭、空调 25℃、影音插座开启）后强制结束进程并重新启动，状态完整还原：
+
+![](docs/screenshots/10-重启后状态恢复.png)
+
+系统架构图：![](docs/screenshots/00-系统架构图.png)
 
 ---
 
@@ -164,7 +173,8 @@ SmartHomeHub/
 ├─ docs/
 │  ├─ 需求说明书.md                        # 软件需求说明书
 │  ├─ 测试用例与结果.md                    # 规则引擎 22 条用例与执行结果
-│  └─ screenshots/                         # 界面效果图 + 系统架构图
+│  ├─ screenshots/                         # 模拟器实拍界面截图 + 系统架构图
+│  └─ recording/demo.mp4                   # 模拟器实跑录屏（1 分 49 秒）
 ├─ test/                                   # 规则引擎单元验证脚本与用例（可一键复现）
 ├─ build-profile.json5 · oh-package.json5 · hvigorfile.ts
 └─ README.md
@@ -194,6 +204,7 @@ SmartHomeHub/
 | UI | ArkUI 声明式范式 + 自定义组件 |
 | 数据 | @kit.ArkData Preferences |
 | Node | 18.20.1（IDE 内置） |
+| 运行设备 | DevEco 本地模拟器 Huawei_Phone（HarmonyOS 5.0.5(17) / API 17，x86_64，520dpi，1260×2720，RAM 4 GB） |
 
 ---
 
@@ -220,6 +231,28 @@ $env:PATH = "$env:NODE_HOME;" + $env:PATH
 
 产物：`entry/build/default/outputs/default/entry-default-unsigned.hap`（未签名，约 937 KB）；签名后可用 `hdc install` 安装。
 
+### 方式三：命令行安装到本地模拟器（本仓库实测路径）
+
+```powershell
+# 1. 启动模拟器（等价于 DevEco 设备管理器里的 ▶）
+& "C:\Program Files\Huawei\DevEco Studio\tools\emulator\Emulator.exe" `
+  -hvd Huawei_Phone -path D:/harmonyOS -imageRoot D:/harmonyOS/sdk
+
+# 2. 等待启动完成（日志出现 Guest OS Boot Completed），确认设备在线
+$hdc = "C:\Program Files\Huawei\DevEco Studio\sdk\default\openharmony\toolchains\hdc.exe"
+& $hdc list targets          # 输出 127.0.0.1:5555
+
+# 3. 安装并启动
+& $hdc install entry/build/default/outputs/default/entry-default-unsigned.hap
+& $hdc shell "aa start -a EntryAbility -b com.sqxy.homehub"
+
+# 4. 截图取证（可选）
+& $hdc shell "snapshot_display -f /data/local/tmp/shot.jpeg"
+& $hdc file recv /data/local/tmp/shot.jpeg ./shot.jpeg
+```
+
+> 实测说明：本机模拟器镜像对未签名 HAP 不做强制校验，`hdc install` 可直接安装成功；若在真机上安装，需要先用 DevEco 的自动签名（`File > Project Structure > Signing Configs`）生成带调试证书的已签名包。
+
 ---
 
 ## 八、内置数据（Mock）
@@ -245,18 +278,19 @@ $env:PATH = "$env:NODE_HOME;" + $env:PATH
 
 ## 九、运行录屏
 
-- 录屏文件：`docs/recording/demo.mp4`（待录制；按下方脚本在真机/模拟器上拍完后放入该路径）
-- 录制方式：真机 / 模拟器安装 HAP 后，用系统录屏（控制中心"屏幕录制"）一次性录完以下流程，导出 MP4 放入上述路径。
+- 录屏文件：`docs/recording/demo.mp4`（时长 1 分 49 秒，720×1554，约 2.5 MB）
+- 录制环境：DevEco Studio 本地模拟器 `Huawei_Phone`（HarmonyOS 5.0.5(17)，x86_64），应用为 `entry-default-unsigned.hap` 直接安装运行
+- 录制方式：模拟器镜像不提供系统级屏幕录制，因此用 `hdc shell snapshot_display` 按约 4 帧/秒逐帧抓取设备真实画面，再用 ffmpeg 按原始时长合成为 MP4；画面内容为应用真实运行过程，未做任何后期加工
 
-| 步骤 | 操作 | 预期现象 |
+| 时间点 | 操作 | 现象 |
 | --- | --- | --- |
-| 1 | 冷启动 App | 首页显示 13 台设备、环境读数 26.0℃/52%、三张统计卡 |
-| 2 | 点「客厅空调」→ 拖动目标温度到 24℃ → 返回 | 首页该卡片副标题变为"24℃"，状态回写成功 |
-| 3 | 执行「观影模式」 | 主灯变暗、窗帘关闭、空调 25℃，日志新增场景记录 |
-| 4 | 进入规则引擎 | 8 条内置规则、启停开关、触发次数与时间 |
-| 5 | 新建规则：湿度 > 70% → 开客厅空调 26℃ | 保存后回列表可见新规则 |
-| 6 | 环境仿真页点「高温突发」 | 规则「高温自动制冷」命中，日志出现"规则"+"设备"两条记录 |
-| 7 | 划掉后台重新进入 | 设备状态、规则启停、日志、自定义情景全部恢复（持久化验证） |
+| 0:00 | 冷启动 App | 首页显示 13 台设备、环境读数与三张统计卡，日志记录「初始化 / 应用启动 / 默认场景已激活」 |
+| 0:13 | 进入「客厅主灯」详情，拖动亮度到 39% | 滑块与卡片副标题同步变化，状态即时写入 |
+| 0:27 | 场景管理页点「观影模式」的「执行」 | 主灯降到 8%、窗帘关闭、空调 25℃、影音插座开启，返回首页可见全部生效 |
+| 0:45 | 规则引擎页停用/启用「干燥自动加湿」，打开「高温自动制冷」的编辑页 | 开关即时生效；编辑页还原出 1 个条件与 2 个动作的完整配置 |
+| 1:04 | 环境仿真页点「高温突发」 | 环境读数跳变到 30.4℃、评级变「偏热」，规则命中并写入日志 |
+| 1:12 | 打开事件日志 / 数据统计 / 设置 | 规则与设备记录按时间倒序；能耗 TOP5 与规则触发排行；数据管理面板显示 13 设备 / 8 规则 / 4 场景 |
+| 1:33 | 强制结束进程后重新进入 | 设备状态、激活场景、规则启停全部还原（持久化验证） |
 
 ---
 
