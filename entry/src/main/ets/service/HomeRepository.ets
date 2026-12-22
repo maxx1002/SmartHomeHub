@@ -100,7 +100,7 @@ export class HomeRepository {
     this.sensor.pm25 = 32;
     this.sensor.presence = true;
     this.sensor.updatedAt = Date.now();
-    this.addLog(LogLevel.SYSTEM, '初始化', '已生成默认家庭模板：3 个房间、12 台设备');
+    this.addLog(LogLevel.SYSTEM, '初始化', '已生成默认家庭模板：3 个房间、12 台可控设备 + 1 个环境传感器');
     this.addLog(LogLevel.SCENE, '回家模式', '默认场景已激活');
   }
 
