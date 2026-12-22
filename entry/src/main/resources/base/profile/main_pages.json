@@ -1,0 +1,13 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/DeviceDetailPage",
+    "pages/ScenesPage",
+    "pages/RulesPage",
+    "pages/RuleEditPage",
+    "pages/SimulationPage",
+    "pages/LogsPage",
+    "pages/StatsPage",
+    "pages/SettingsPage"
+  ]
+}

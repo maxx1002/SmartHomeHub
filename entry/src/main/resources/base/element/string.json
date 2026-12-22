@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "智居中枢 智能家居总控模块"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "智能家居总控与规则联动"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "智居中枢"
+    }
+  ]
+}
